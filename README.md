@@ -13,7 +13,7 @@ It's a Chrome extension. It runs inside your own logged-in LinkedIn tab. No serv
 ### 1. Get the code
 
 ```bash
-git clone <this-repo-url>
+git clone https://github.com/Manitchahar/slide-into-linkedin.git
 ```
 
 Or download the ZIP from GitHub (green **Code** button, then **Download ZIP**) and unzip it.
