@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body{font:13px/1.4 -apple-system,Segoe UI,Roboto,sans-serif;width:330px;margin:0;padding:12px;color:#111;background:#fff}
+  h1{font-size:15px;margin:0 0 10px}
+  .row{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+  label{font-weight:500}
+  .hint{color:#666;font-size:11px}
+  input[type=text],input[type=number]{width:100%;box-sizing:border-box;padding:6px;border:1px solid #ccc;border-radius:6px;font:inherit}
+  input[type=number]{width:70px}
+  .big{font-size:14px;font-weight:600}
+  button{font:inherit;padding:6px 10px;border:1px solid #ccc;border-radius:6px;background:#f5f5f5;cursor:pointer}
+  #log{margin-top:8px;max-height:150px;overflow:auto;border-top:1px solid #eee;padding-top:6px}
+  #log div{padding:2px 0;border-bottom:1px solid #f3f3f3}
+  pre{white-space:pre-wrap;font-size:11px;background:#f7f7f7;padding:6px;border-radius:6px;max-height:160px;overflow:auto}
+  .k-replied{color:#0a7d32}.k-failed{color:#b00020}.k-dry-run,.k-skipped{color:#666}
+</style>
+</head>
+<body>
+  <h1>Slide into LinkedIn</h1>
+  <div class="row"><label class="big" for="enabled">Auto-reply on</label><input type="checkbox" id="enabled"></div>
+  <div class="row"><label for="approval">Ask me before each reply</label><input type="checkbox" id="approval"></div>
+  <div class="row"><label for="dryRun">Dry run (don't post)</label><input type="checkbox" id="dryRun"></div>
+
+  <label for="template">Reply text</label>
+  <input type="text" id="template">
+  <div class="hint">{first} = first name, {name} = full name</div>
+
+  <div style="margin-top:8px"><label for="myName">Your name on LinkedIn</label></div>
+  <input type="text" id="myName" placeholder="Auto-detected if blank">
+  <div style="margin-top:8px"><label for="myProfile">Your profile URL</label></div>
+  <input type="text" id="myProfile" placeholder="Auto-detected if blank">
+  <div class="hint">Used to skip your own comments and other people's posts.</div>
+
+  <div class="row"><label for="refreshSec">Check for new comments every (sec)</label><input type="number" id="refreshSec" min="0"></div>
+  <div class="row"><label for="maxPerHour">Max replies per hour</label><input type="number" id="maxPerHour" min="1"></div>
+  <div class="row"><label for="sortRecent">Sort comments by most recent</label><input type="checkbox" id="sortRecent"></div>
+
+  <div class="row">
+    <button id="diag">Check this page</button>
+    <button id="reset">Clear history</button>
+  </div>
+  <pre id="diagOut" hidden></pre>
+  <div class="hint">Recent activity</div>
+  <div id="log"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
